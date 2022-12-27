@@ -8,7 +8,7 @@ Me he dado cuenta de que en este tutorial había "escondido" soporte para la pla
 
 Al llegar al [capitulo 1](https://github.com/Obijuan/open-fpga-verilog-tutorial/wiki/Cap%C3%ADtulo-1%3A-%C2%A1Hola-mundo%21-Setbit) me he encontrado que no podía subir a mi FPGA el .bin
 
-daba el error:`nextpnr-ice40: Command not found`
+daba el error: `nextpnr-ice40: Command not found`
 
 lo he solucionado instalando nextpnr siguiendo este [tutorial](https://projectf.io/posts/building-ice40-fpga-toolchain/#nextpnr)
 ```
@@ -30,7 +30,10 @@ arachne-pnr  icestorm  nextpnr  yosys
 ```
 Y ya tengo el primer LED de mi FPGA encendido! :D
 
-Quiero trabajar con vscode, así que instalo una extensión de verilog.
+Quiero trabajar con vscode, así que instalo una extensión de verilog. Solo sudo tenía permisos de escritura, así que ejecuto
+```
+sudo chmod -R 777 Alhambra_II/
+```
 
 Apagar un led es muy fácil pero encender otro es más complicado. He visto que hay un fichero .pcf que tiene esta línea:
 ```
@@ -38,3 +41,5 @@ set_io A 45 #LED0
 ```
 Para cambiar el led miro el pinout de mi FPGA
 ![image](https://user-images.githubusercontent.com/44481578/209695644-c8e025f0-c42f-4574-ada0-f83a24de5863.png)
+
+Lo cambio al 43 y funciona :D
