@@ -23,10 +23,18 @@ make -j$(nproc)
 make install
 ```
 
-
 Creo que no es importante, pero lo he instalado aquí: 
 ```
 open-fpga-install/install.tmp$ ls
 arachne-pnr  icestorm  nextpnr  yosys
 ```
 Y ya tengo el primer LED de mi FPGA encendido! :D
+
+Quiero trabajar con vscode, así que instalo una extensión de verilog.
+
+Apagar un led es muy fácil pero encender otro es más complicado. He visto que hay un fichero .pcf que tiene esta línea:
+```
+set_io A 45 #LED0
+```
+Para cambiar el led miro el pinout de mi FPGA
+![image](https://user-images.githubusercontent.com/44481578/209695644-c8e025f0-c42f-4574-ada0-f83a24de5863.png)
